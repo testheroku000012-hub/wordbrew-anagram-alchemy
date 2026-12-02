@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordbrew: Anagram Alchemy</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title screen: name, hook, and the full HOW TO PLAY panel. -->
+  <section id="screen-title" class="screen">
+    <div class="title-wrap">
+      <p class="eyebrow">ANAGRAM ALCHEMY</p>
+      <h1>WORDBREW</h1>
+      <p class="tagline">Brew words from a rack of letters. Fill three flasks before the clock runs dry.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ul>
+          <li><b>Build a word:</b> click tiles or type letters to spell a word of 3–8 letters, then press <b>ENTER</b> or <b>BREW</b>.</li>
+          <li><b>Valid word:</b> the potion brews — you score, used letters are replaced, and your combo grows with every brew in a row.</li>
+          <li><b>Not a word:</b> the flask shakes, your combo resets, and the letters stay put.</li>
+          <li><b>Golden letter:</b> one glowing tile per round. Any word that uses it scores <b>&times;2</b>.</li>
+          <li><b>Flasks:</b> brew 5 words to seal a flask. Seal all 3 flasks — or chase the score — before the 150-second timer ends.</li>
+          <li><b>Shuffle:</b> press <b>S</b> or the SHUFFLE button to re-deal the rack (3 per game).</li>
+          <li><b>Controls:</b> mouse / touch to tap tiles &middot; type letters to pick them &middot; <b>Backspace</b> undo &middot; <b>Enter</b> brew &middot; <b>P</b> / <b>Esc</b> pause &middot; <b>M</b> mute.</li>
+        </ul>
+      </div>
+      <button id="btn-start" class="btn big">START BREWING</button>
+      <p id="best-line" class="best">Best score: 0</p>
+    </div>
+  </section>
+
+  <!-- Play screen: HUD, flasks, current word, rack, actions, feedback, log. -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box timer"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">2:30</span></div>
+      <div class="hud-box"><span class="hud-label">COMBO</span><span id="hud-combo" class="hud-value">&times;1</span></div>
+      <div class="hud-box"><span class="hud-label">SHUFFLES</span><span id="hud-shuffles" class="hud-value">3</span></div>
+    </header>
+
+    <div id="flasks" class="flasks" aria-label="Flask progress"></div>
+
+    <div id="word-line" class="word-line" aria-label="Current word"><span class="word-empty">Pick letters to spell a word&hellip;</span></div>
+
+    <div id="rack" class="rack" aria-label="Letter rack"></div>
+
+    <div class="actions">
+      <button id="btn-brew" class="btn brew">BREW &#8629;</button>
+      <button id="btn-clear" class="btn">CLEAR &#9003;</button>
+      <button id="btn-shuffle" class="btn">SHUFFLE (S)</button>
+      <button id="btn-pause" class="btn">PAUSE (P)</button>
+      <button id="btn-mute" class="btn small">SOUND: ON</button>
+    </div>
+
+    <p id="feedback" class="feedback" role="status"></p>
+
+    <div class="log-wrap">
+      <h3>BREW LOG</h3>
+      <ol id="brew-log" class="brew-log"></ol>
+    </div>
+  </section>
+
+  <!-- Pause overlay. -->
+  <section id="screen-paused" class="screen overlay" hidden>
+    <div class="panel">
+      <h2>Paused</h2>
+      <p>The potions will wait for you.</p>
+      <button id="btn-resume" class="btn big">RESUME</button>
+    </div>
+  </section>
+
+  <!-- Game over screen: final stats and play again. -->
+  <section id="screen-over" class="screen" hidden>
+    <div class="panel over-panel">
+      <p class="eyebrow">THE CAULDRON COOLS</p>
+      <h2 id="over-title">TIME&rsquo;S UP!</h2>
+      <p id="over-sub" class="tagline"></p>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">FINAL SCORE</span><span id="stat-score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">WORDS BREWED</span><span id="stat-words" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">LONGEST WORD</span><span id="stat-longest" class="stat-value">&mdash;</span></div>
+        <div class="stat"><span class="stat-label">BEST COMBO</span><span id="stat-combo" class="stat-value">&times;1</span></div>
+        <div class="stat"><span class="stat-label">GOLDEN WORDS</span><span id="stat-golden" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">FLASKS SEALED</span><span id="stat-flasks" class="stat-value">0 / 3</span></div>
+      </div>
+      <button id="btn-again" class="btn big">BREW AGAIN</button>
+      <p id="over-best" class="best">Best score: 0</p>
+    </div>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
